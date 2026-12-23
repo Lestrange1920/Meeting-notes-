@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meeting Notes</title>
+<meta name="description" content="Libby's meeting notes: tag people with @ and topics with #, search, works offline, syncs to Google Drive.">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="show-list">
+
+<header class="top">
+  <button id="backBtn" class="icon-btn back" aria-label="Back to all notes">&#8249;</button>
+  <h1>Meeting Notes</h1>
+  <button id="syncBtn" class="sync" type="button">Not syncing</button>
+  <button id="settingsBtn" class="icon-btn" aria-label="Settings">&#9881;</button>
+</header>
+
+<main>
+  <!-- LEFT: search, tags and the list of notes -->
+  <section id="listPane" class="pane list-pane">
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Search notes" autocomplete="off" aria-label="Search notes">
+      <button id="newBtn" class="primary" type="button">+ New</button>
+    </div>
+    <div id="activeFilters" class="active-filters"></div>
+    <details id="tagsBox" class="tags-box" open>
+      <summary>People and topics</summary>
+      <h2>People</h2>
+      <div id="peopleList" class="chips"></div>
+      <h2>Topics</h2>
+      <div id="topicsList" class="chips"></div>
+    </details>
+    <p id="count" class="count"></p>
+    <ul id="notesList" class="notes"></ul>
+  </section>
+
+  <!-- RIGHT: the note you're writing -->
+  <section id="editorPane" class="pane editor-pane">
+    <div id="emptyEditor" class="empty">
+      <p>Pick a note, or tap <strong>+ New</strong>.</p>
+      <p class="hint">Type <code>@Name</code> to tag a person and <code>#topic</code> to tag a topic.</p>
+    </div>
+    <form id="editor" class="editor" hidden>
+      <div class="meta-row">
+        <input id="noteDate" type="date" aria-label="Date">
+        <button id="micBtn" type="button" class="ghost" hidden>&#127908; Dictate</button>
+        <button id="deleteBtn" type="button" class="ghost danger">Delete</button>
+      </div>
+      <input id="noteTitle" class="title" type="text" placeholder="Meeting or event" autocomplete="off" aria-label="Title">
+      <textarea id="noteBody" placeholder="Notes... use @Name for people and #topic for topics" aria-label="Notes"></textarea>
+      <div id="suggest" class="suggest" hidden></div>
+      <div id="noteTags" class="chips note-tags"></div>
+      <p id="savedState" class="saved"></p>
+    </form>
+  </section>
+</main>
+
+<!-- Settings panel -->
+<dialog id="settings">
+  <form method="dialog" class="settings">
+    <h2>Settings</h2>
+
+    <h3>Google Drive sync</h3>
+    <p class="hint">Your notes are saved as plain text files in a <strong>Meeting Notes</strong> folder in your Google Drive.</p>
+    <label for="clientId">Google Client ID</label>
+    <input id="clientId" type="text" placeholder="something.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+    <div class="btn-row">
+      <button id="connectBtn" type="button" class="primary">Connect Google Drive</button>
+      <button id="disconnectBtn" type="button" class="ghost">Disconnect</button>
+    </div>
+    <p id="driveState" class="hint"></p>
+
+    <h3>Bring notes in</h3>
+    <label for="roamFile">Roam export (.json)</label>
+    <input id="roamFile" type="file" accept=".json,application/json">
+    <p id="importState" class="hint"></p>
+
+    <h3>Backup</h3>
+    <button id="backupBtn" type="button" class="ghost">Download all notes (.md)</button>
+
+    <div class="btn-row end">
+      <button value="close" class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="db.js"></script>
+<script src="drive.js"></script>
+<script src="roam.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
